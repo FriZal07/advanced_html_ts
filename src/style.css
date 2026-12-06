@@ -8,6 +8,13 @@ body, #app{
     height: 100vh;
 }
 
+:root {
+    --size: 100px;
+    --a: calc((var(--size)/2) * tan(45deg));
+    --x_axis:calc(var(--a) * cos(45deg));
+    --y_axis:calc(var(--a) * sin(45deg));
+}
+
 #container{
     display: grid;
     grid-template-rows: 1fr 8fr 1fr;
@@ -30,9 +37,88 @@ body, #app{
     display: flex;
     flex-direction: row;
     justify-content: center;
-
-    justify-content: center;
     align-items: center;
+
+    position: relative;
+    perspective: 600px;
+    transform-style: preserve-3d;
+
+    #counter{
+        width: var(--size);
+        height: var(--size);
+        position: absolute;
+        font-size: 2rem;
+        font-weight: bold;
+
+        transform-origin: center;
+        transform: translate3d(var(--x_axis),0, var(--y_axis))  rotateY(45deg) scale(1.003);
+
+        background-color: rgba(63, 139, 252, 0.5);
+        transition: background-color 1s ease-out 0.25s;
+    }
+
+    #counter:hover{
+        background-color: rgba(63, 139, 252, 1);
+    }
+
+    #counter2 {
+        width: var(--size);
+        height: var(--size);
+        position: absolute;
+        font-size: 2rem;
+        font-weight: bold;
+        background-color: rgba(63, 139, 252, 0.5);
+            /* 50% see-through */
+
+        transform-origin: center;
+        transform: translate3d(calc(var(--x_axis) * -1),0, var(--y_axis)) rotateY(-45deg) scale(1.003);
+        transition: background-color 1s ease-out 0.25s;
+        
+    }
+
+    #counter2:hover {
+        animation: 2s change-color infinite alternate;
+    }
+
+    #counter3 {
+        width: var(--size);
+        height: var(--size);
+        position: absolute;
+        font-size: 2rem;
+        font-weight: bold;
+        background-color: rgba(170, 51, 51, 0.5);
+            /* 50% see-through */
+
+        transform-origin: center;
+        transform: translate3d(var(--x_axis),0, calc(var(--y_axis) * -1)) rotateY(-45deg) scale(1.003);
+    }
+
+    #counter4 {
+        width: var(--size);
+        height: var(--size);
+        position: absolute;
+        font-size: 2rem;
+        font-weight: bold;
+        background-color: rgba(210, 233, 61, 0.5);
+            /* 50% see-through */
+
+        transform-origin: center;
+        transform: translate3d(calc(var(--x_axis) * -1),0, calc(var(--y_axis) * -1)) rotateY(45deg) scale(1.003);
+    }
+}
+
+@keyframes change-color {
+    from {
+        scale: 1;
+    }
+
+    50% {
+        scale: 0.85;
+    }
+
+    to {
+        scale: 0.75;
+    }
 }
 
 #bottom_container{

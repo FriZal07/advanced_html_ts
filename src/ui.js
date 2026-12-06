@@ -7,7 +7,10 @@ export default function ui_load() {
             <div id="top_container">
             </div>
             <div id="middle_container">
-                <button id="counter">Test</button>
+                <div id="counter"></div>
+                <div id="counter2"></div>
+                <div id="counter3"></div>
+                <div id="counter4"></div>
             </div>
             <div id="bottom_container">
 
